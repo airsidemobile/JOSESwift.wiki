@@ -1,0 +1,1 @@
+This page contains some principles that should guide the development and maintenance of JOSESwift's codebase.
