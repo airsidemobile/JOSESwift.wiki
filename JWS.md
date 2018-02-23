@@ -1,4 +1,7 @@
-# JWS
+## Contents
+
+- [Primer](#primer)
+- [Usage](#usage)
 
 ## Primer
 
