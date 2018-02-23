@@ -1,14 +1,18 @@
+# JWS
+
+## Primer
+
 A JSON Web Signature (JWS) represents content secured with digital signatures. It provides integrity protection for the content it represents. A JWS consists of two JSON-based data structures and a signature:
 
 1. Header
 2. Payload
 3. Signature
 
-## Header
+### Header
 
 The *JWS Header* is a JSON object specifying the algorithm used to compute the signature of a JWS. Optionally it can contain additional properties of the JWS.
 
-### Example
+#### Example
 
 The following header specifies that the JWS' signature is computed with the `RSASSA-PKCS1-v1_5 using SHA-512` algorithm.
 
@@ -18,11 +22,11 @@ The following header specifies that the JWS' signature is computed with the `RSA
 
 A detailed list describing possible header parameters can be found [here](https://tools.ietf.org/html/rfc7515#section-4).
 
-## Payload
+### Payload
 
 The *JWS Payload* is the data being secured by the JWS.
 
-### Example
+#### Example
 
 The following string, encoded as UTF-8 data, is an example of a JWS Payload.
 
@@ -30,7 +34,7 @@ The following string, encoded as UTF-8 data, is an example of a JWS Payload.
 "Trumpets of Mexico 🏜"
 ```
 
-## Signature
+### Signature
 
 The *JWS Signature* is a digital signature over the JWS Header and JWS Payload. It is computed using the algorithm specified in the JWS Header.
 
@@ -40,7 +44,7 @@ The signing input is the following concatenation:
 ascii(base64URL(utf8(JWS Header)) + "." + base64url(payload))
 ```
 
-### Example
+#### Example
 
 The following is the signing input for the header and payload described above:
 
@@ -48,7 +52,7 @@ The following is the signing input for the header and payload described above:
 eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w
 ```
 
-## Serialization
+### Serialization
 
 *JOSESwift* implements compact serialization for JWS. In this format, a JWS is the following concatenation:
 
@@ -56,7 +60,7 @@ eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w
 base64url(header) + "." + base64url(payload) + "." base64url(signature)
 ``` 
 
-### Example
+#### Example
 
 Given the following header and payload:
 
@@ -86,3 +90,5 @@ Which yields the following JWS in compact serialization:
 ``` swift
 eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w.TwJS6...YvlTQ
 ```
+
+## Usage
