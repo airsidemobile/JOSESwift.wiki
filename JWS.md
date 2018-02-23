@@ -95,3 +95,47 @@ eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w.TwJS6...YvlTQ
 ```
 
 ## Usage
+
+This section describes how the above concepts are implemented and used in JOSESwift.
+
+A `JWS` in JOSESwift is a simple immutable `struct`: 
+
+``` swift
+struct JWS {
+    let header: Header
+    let payload: Payload
+    let signature: Data
+}
+``` 
+
+Just as in the above definition, you need three parts to construct a `JWS` instance in JOSESwift.
+
+1. A `JWSHeader` instance
+2. A `Payload` instance
+3. A `Signer` instance which computes the signature
+
+These three parts are described in more detail in the following sections.
+
+### Header
+
+A `JWSHeader` is a simple struct, holding a dictionary of parameters:
+
+``` swift
+struct JWSHeader {
+    let parameters: [String: Any]
+}
+```
+
+For convenient use, a `JWSHeader` provides an initializer that lets you provide the value of the algorithm parameter:
+
+``` swift
+init(algorithm: SignatureAlgorithm)
+```
+
+To instantiate a `JWSHeader` you provide it with the signing algorithm that it should specify:
+
+``` swift
+let header = JWSHeader(algorithm: .RS512)
+```
+
+> :bulb: A JWS Header should also support optional additional parameters. This is currently not supported. See issue #60.
