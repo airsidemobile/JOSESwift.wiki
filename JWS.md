@@ -102,7 +102,7 @@ A `JWS` in JOSESwift is a simple immutable `struct`:
 
 ``` swift
 struct JWS {
-    let header: Header
+    let header: JWSHeader
     let payload: Payload
     let signature: Data
 }
@@ -126,16 +126,78 @@ struct JWSHeader {
 }
 ```
 
-For convenient use, a `JWSHeader` provides an initializer that lets you provide the value of the algorithm parameter:
+For convenient use, a `JWSHeader` has an initializer that lets you provide the value of the algorithm parameter:
 
 ``` swift
 init(algorithm: SignatureAlgorithm)
 ```
 
-To instantiate a `JWSHeader` you provide it with the signing algorithm that it should specify:
+To instantiate a `JWSHeader` you specify the signing algorithm that it should carry:
 
 ``` swift
 let header = JWSHeader(algorithm: .RS512)
 ```
 
 > :bulb: A JWS Header should also support optional additional parameters. This is currently not supported. See issue #60.
+
+### Payload
+
+`Payload` has an initializer that lets you specify the data that your JWS should  represent:
+
+``` swift
+init(_ payload: Data)
+```
+
+To instantiate `Payload` you provide it with the data that it should carry:
+
+``` swift
+let message = "Trumpets of Mexico 🏜"
+
+let data = message.data(using: .utf8)!
+
+let payload = Payload(data)
+```
+
+### Signer
+
+A `Signer` handles all cryptographic functionality needed to compute a JWS Signature. Its `sign` function computes the signing input from the header and payload. It then passes this signing input to the libraries which provide the cryptographic primitives. The result of this function is the JWS Signature.
+
+`Signer` provides an initializer which lets you specify the desired signing algorithm and your private key: 
+
+``` swift
+init?(signingAlgorithm: SignatureAlgorithm, privateKey: KeyType)
+```
+
+Note that the `KeyType` depends on the underlying crypto implementation. On iOS it is `SecKey` per default. The initializer will return `nil` if you specify the wrong key type. 
+
+Make sure to check that you get a valid `Signer` instance after calling the initializer:
+
+``` swift
+let privateKey: SecKey = /* ... */
+
+guard let signer = Signer(signingAlgorithm: .RS512, privateKey: privateKey) else {
+    // Wrong key type.
+}
+
+// You have a valid signer.
+```
+
+As a framework user, you don’t need to worry about calling the signer’s `sign` function. It all happens automatically during the initialization of a JWS.
+
+### Instantiating a JWS
+
+Once you have created the three parts, required to construct a JWS, you can use the following JWS initializer:
+
+``` swift
+init<KeyType>(header: JWSHeader, payload: Payload, signer: Signer<KeyType>) throws
+```
+
+Make sure to check if any errors occurred during the initialization process:
+
+``` swift
+do {
+    let jws = try JWS(header: header, payload: payload, signer: signer)
+} catch {
+    // Signing went wrong.
+}
+```
