@@ -1,5 +1,3 @@
-# JWS
-
 A JSON Web Signature (JWS) represents content secured with digital signatures. It provides integrity protection for the content it represents. A JWS consists of two JSON-based data structures and a signature:
 
 1. Header
