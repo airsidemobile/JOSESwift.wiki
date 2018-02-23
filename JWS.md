@@ -78,11 +78,11 @@ eyAiYWxnIjogIlJTNTEyIiB9
 VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w
 
 // base64url(signature)
-TwJS6 (...) YvlTQ
+TwJS6...YvlTQ
 ``` 
 
 Which yields the following JWS in compact serialization:
 
 ``` swift
-eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w.TwJS6 (...) YvlTQ
+eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w.TwJS6...YvlTQ
 ```
