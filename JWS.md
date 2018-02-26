@@ -1,7 +1,13 @@
 ## Contents
 
 - [Primer](#primer)
+    - [Header](#header)
+    - [Payload](#payload)
+    - [Signature](#signature)
+    - [Serialization](#serialization)
 - [Usage](#usage)
+    - [Constructing a New JWS](#constructing-a-new-jws)
+    - [Parsing an Existing Serialization](#parsing-an-existing-serialization)
 
 ## Primer
 
@@ -219,7 +225,7 @@ jws.compactSerializedString
 jws.compactSerializedData
 ```
 
-### Parse an Existing Serialization
+### Parsing an Existing Serialization
 
 If you have an existing JWS in compact serialization, you can construct a full JWS instance from it. You can then verify the signature and extract the payload it carries.
 
