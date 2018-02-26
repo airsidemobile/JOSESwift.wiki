@@ -1,7 +1,16 @@
-Contents
+## Contents
 
 - [Primer](#primer)
+    - [Header](#header)
+    - [Content Encryption Key](#content-encryption-key)
+    - [Initialization Vector](#initialization-vector)
+    - [Additional Authenticated Data](#additional-authenticated-data)
+    - [Ciphertext](#ciphertext)
+    - [Authentication Tag](#authentication-tag)
+    - [Serialization](#serialization)
 - [Usage](#usage)
+    - [Constructing a New JWE](#constructing-a-new-jwe)
+    - [Decrypting an Existing Serialization](#decrypting-an-existing-serialization)
 
 ## Primer
 
@@ -281,7 +290,7 @@ jwe.compactSerializedString
 jwe.compactSerializedData
 ```
 
-### Parsing an Existing Serialization
+### Decrypting an Existing Serialization
 
 If you have an existing JWE in compact serialization, you can construct a full JWE instance from it. You can then decrypt the ciphertext to extract the payload it carries.
 
