@@ -250,3 +250,33 @@ guard let encrypter = Encrypter(keyEncryptionAlgorithm: .RSA1_5, keyEncryptionKe
 ```
 
 As a framework user, you don’t need to worry about calling the encrypter’s `encrypt` function. It happens automatically during the initialization of a JWE.
+
+#### Initialization
+
+Once you have created the header, payload, and encrypter, you can construct a JWE using the following initializer:
+
+``` swift
+init<KeyType>(header: JWEHeader, payload: Payload, encrypter: Encrypter<KeyType>) throws
+```
+
+Make sure to check if any errors occur during the initialization:
+
+``` swift
+do {
+    let jwe = try JWE(header: header, payload: payload, encrypter: signer)
+} catch {
+    // Encryption went wrong.
+}
+```
+
+#### Serialization
+
+Now that you have an initialized JWE, you can get its compact serialization using the following properties:
+
+``` swift
+jwe.compactSerializedString
+
+// or
+
+jwe.compactSerializedData
+```
