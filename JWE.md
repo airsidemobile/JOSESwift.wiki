@@ -148,3 +148,31 @@ b5Zbb...NglvQ.
 hZXvBYxZEV4x7ACGhx3ky5pzNuf1X6UsmI3iEcYjHmM
 """
 ```
+
+## Usage
+
+This section describes how the above concepts are implemented and used in JOSESwift.
+
+A `JWE` in JOSESwift is an immutable `struct`: 
+
+``` swift
+struct JWE {
+    let header: JWEHeader
+    let encryptedKey: Data
+    let initializationVector: Data
+    let ciphertext: Data
+    let authenticationTag: Data
+}
+```
+
+In JOSESwift you can construct a new JWE from some arbitrary payload or parse an existing compact serialized JWE to decrypt its payload.
+
+### Constructing a New JWE
+
+You need three parts to construct a new `JWE` instance in JOSESwift.
+
+1. A `JWEHeader` instance
+2. A `Payload` instance
+3. An `Encrypter` instance which computes the needed encryptions and its associated values.
+
+These three parts are described in more detail in the following sections.
