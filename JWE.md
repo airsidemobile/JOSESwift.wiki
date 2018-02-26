@@ -280,3 +280,59 @@ jwe.compactSerializedString
 
 jwe.compactSerializedData
 ```
+
+### Parsing an Existing Serialization
+
+If you have an existing JWE in compact serialization, you can construct a full JWE instance from it. You can then decrypt the ciphertext to extract the payload it carries.
+
+#### Initialization
+
+Use one of the following initializers to construct a JWE from a compact serialization:
+
+``` swift
+init(compactSerialization: String) throws
+
+// or
+
+init(compactSerialization: Data) throws
+```
+
+Make sure to check if any errors occur during the initialization:
+
+``` swift
+do {
+    let jwe = try JWE(compactSerialization: serialization)
+} catch {
+    // Something went wrong.
+}
+```
+
+#### Decryption
+
+Once you have a JWE instance you can decrypt its ciphertext to access the payload. To decrypt the ciphertext, use the following function:
+
+``` swift
+func decrypt<KeyType>(with kdk: KeyType) throws -> Payload
+```
+
+Note that the `KeyType` depends on the underlying crypto implementation. On iOS it’s `SecKey` per default. The decryption will fail if you specify the wrong key type.
+
+``` swift
+let privateKey: SecKey = /* ... */
+
+do {
+    let payload = try jwe.decrypt(with: privateKey)
+} catch {
+    // Something went wrong.
+}
+```
+
+Once you have decrypted the ciphertext to a `Payload` instance, use it however you like. Note that the decrypted payload is not stored in the JWE. You need to either store it yourself or decrypt the JWE every time you want to access it.
+
+``` swift
+let data = payload.data()
+
+let message = String(data: data, encoding: .utf8)!
+
+print(message) // "Trumpets of Mexico 🏜"
+```
