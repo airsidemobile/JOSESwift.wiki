@@ -55,3 +55,17 @@ Click here for a visualization of the JWE encryption and decryption flow.
 </details><br>
 
 Don’t worry though, most of this logic and the associated values are constructed under the hood. You’ll not have to worry about them too much. Nonetheless, they are described in more detail in the following sections.
+
+### Header
+
+The *JWE Header* is a JSON object specifying the encryption algorithms applied to the payload and the content encryption key. Optionally it can contain additional properties of the JWE.
+
+#### Example
+
+The following header specifies two algorithms. The JWE’s payload is encrypted using the `AES_256_CBC_HMAC_SHA_512` algorithm, yielding the ciphertext. The shared key, with which this payload encryption is performed is encrypted using the `RSAES-PKCS1-v1_5` algorithm and included in the JWE.
+
+``` swift
+{ "alg": "RSA1_5", "enc": "A256CBC-HS512" }
+```
+
+A detailed list describing possible header parameters can be found [here](https://tools.ietf.org/html/rfc7516#section-4).
