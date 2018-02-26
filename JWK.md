@@ -91,7 +91,7 @@ struct RSAPrivateKey: JWK {
 
 #### Initializing a JWK from an Existing RSA Key
 
-*The following examples use RSA public keys. IF not noted otherwise, the functionality is similar for RSA private keys.*
+*The following examples use RSA public keys. If not noted otherwise, the functionality is similar for RSA private keys.*
 
 `RSAPublicKey` provides an initializer expecting an existing public key as a parameter. This key has to conform to `ExpressibleAsRSAPublicKeyComponents`. Optionally additional JWK parameters can be supplied.
 
@@ -137,4 +137,45 @@ let json = jwk.jsonData()!
  let json = try! JSONEncoder().encode(jwk)
 ```
 
-:bulb: Note that `SecKey` does not already conform to `ExpressibleAsRSAPrivateKeyComponents`.
+:bulb: Note that `SecKey` and `Data` do not already conform to `ExpressibleAsRSAPrivateKeyComponents`.
+
+****
+
+#### Parsing a JWK Into Another Key Type
+
+*The following examples use RSA public keys. If not noted otherwise, the functionality is similar for RSA private keys.*
+
+`RSAPublicKey` provides an initializer expecting JSON data representing a JWK as a parameter.
+
+``` swift
+init(data: Data) throws
+```
+
+You can get a `RSAPublicKey` instance from JWK data like this:
+
+``` swift
+let json: Data = /* ... */
+
+let jwk = try! RSAPublicKey(data: json)
+```
+
+`JWK` requires conformance to `Codable`. This is possible as well:
+
+``` swift
+let jwk = try JSONDecoder().decode(RSAPublicKey.self, from: json)
+```
+
+You can then convert this `RSAPublicKey` to any type that conforms to `ExpressibleAsRSAPublicKeyComponents`. For more details regarding this protocol, see [Initializing a JWK from an Existing RSA Key](#initializing-a-jwk-from-an-existing-rsa-key).
+
+``` swift
+let publicKey = try! jwk.converted(to: SecKey.self)
+```
+
+Or: 
+
+``` swift
+// Data will be in PKCS#1 format.
+let publicKey = try! jwk.converted(to: Data.self)
+```
+
+:bulb: Note that `SecKey` and `Data` do not already conform to `ExpressibleAsRSAPrivateKeyComponents`.
