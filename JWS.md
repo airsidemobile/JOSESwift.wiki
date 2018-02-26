@@ -97,7 +97,6 @@ We get the following values, encoded as base64url strings:
 Which yields the following compact serialization:
 
 ``` swift
-// Comapct serialized JWS
 """
 eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w.TwJS6...YvlTQ
 """
