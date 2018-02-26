@@ -298,6 +298,8 @@ do {
 // The signature is valid!
 ```
 
+Note that the `KeyType` depends on the underlying crypto implementation. On iOS it’s `SecKey` per default. Validation will fail if you specify the wrong key type. 
+
 #### Extracting the Payload
 
 You have now validated the payload’s integrity by checking the signature. Extract the payload by calling:
