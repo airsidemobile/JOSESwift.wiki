@@ -107,9 +107,13 @@ struct JWS {
     let payload: Payload
     let signature: Data
 }
-``` 
+```
 
-You need three parts to construct a `JWS` instance in JOSESwift.
+In JOSESwift you can construct a new JWS from some arbitrary payload or parse an existing compact serialized JWS to extract its payload.
+
+### Constructing a New JWS
+
+You need three parts to construct a new `JWS` instance in JOSESwift.
 
 1. A `JWSHeader` instance
 2. A `Payload` instance
@@ -117,7 +121,7 @@ You need three parts to construct a `JWS` instance in JOSESwift.
 
 These three parts are described in more detail in the following sections.
 
-### Header
+#### Header
 
 A `JWSHeader` is a struct, holding a dictionary of parameters:
 
@@ -141,7 +145,7 @@ let header = JWSHeader(algorithm: .RS512)
 
 > :bulb: A JWS Header should also support optional additional parameters. This is currently not supported. See issue #60.
 
-### Payload
+#### Payload
 
 `Payload` has an initializer that lets you specify the data that your JWS should  represent:
 
@@ -159,7 +163,7 @@ let data = message.data(using: .utf8)!
 let payload = Payload(data)
 ```
 
-### Signer
+#### Signer
 
 A `Signer` handles all cryptographic functionality needed to compute a JWS Signature. It computes the signing input from the header and payload. It then passes this signing input to the respective libraries providing the cryptographic primitives.
 
@@ -185,7 +189,7 @@ guard let signer = Signer(signingAlgorithm: .RS512, privateKey: privateKey) else
 
 As a framework user, you don’t need to worry about calling the signer’s `sign` function. It happens automatically during the initialization of a JWS.
 
-### Instantiating a JWS
+#### Initialization
 
 Once you have created the header, payload, and signer, you can construct a JWS using the following initializer:
 
@@ -201,4 +205,114 @@ do {
 } catch {
     // Signing went wrong.
 }
+```
+
+#### Serialization
+
+Now that you have a fully initialized JWS, you can obtain its compact serialization using the following property:
+
+``` swift
+jws.compactSerializedString
+
+// or
+
+jws.compactSerializedData
+```
+
+### Parse an Existing Serialization
+
+If you have an existing JWS in compact serialization, you can construct a full JWS instance from it. You can then verify the signature and extract the payload it carries.
+
+#### Initialization
+
+Use one of the following initializers to construct a JWS from a compact serialization:
+
+``` swift
+init(compactSerialization: String) throws
+
+// or
+
+init(compactSerialization: Data) throws
+```
+
+Make sure to check if any errors occur during the initialization:
+
+``` swift
+do {
+    let jws = try JWS(compactSerialization: serialization)
+} catch {
+    // Something went wrong.
+}
+```
+
+#### Validation
+
+Before extracting the payload it’s a good idea to check the JWS’ signature. That way you can verify the payload’s integrity.
+
+A JWS provides two functions to verify its signature. Note that the `KeyType` depends on the underlying crypto implementation. On iOS it’s `SecKey` per default.
+
+``` swift
+// Option 1
+func isValid<KeyType>(for publicKey: KeyType) -> Bool
+
+// and
+
+// Option 2
+func validate<KeyType>(with publicKey: KeyType) throws -> JWS
+```
+
+It is sufficient to use only one of those functions for validations.
+
+Option 1 is good if you only care about the correctness of the signature. It does not give you any hints towards the cause of an invalid signature:
+
+``` swift
+let publicKey: SecKey = /* ... */
+
+guard jws.isValid(for: publicKey) else {
+    // Either an error occured or the signature is invalid.
+}
+
+// The signature is valid! :tada:
+```
+
+Option 2 lets you differentiate between a general error or an invalid signature.
+
+``` swift
+let publicKey: SecKey = /* ... */
+
+do {
+    _ = try jws.validate(with: publicKey)
+} catch SwiftJOSEError.signatureInvalid {
+    // The signature is invalid!
+} catch {
+    // An error occured during validation!
+}
+
+// The signature is valid! :tada:
+```
+
+#### Extracting the Payload
+
+You have now validated the payload’s integrity by checking the signature. Extracting the payload from a JWS can be done by calling:
+
+``` swift
+let payload = jws.payload
+
+let data = payload.data()
+
+let message = String(data: data, encoding: .utf8)!
+
+print(message) // "Trumpets of Mexico 🏜"
+```
+
+Pro tip: A handy shortcut for signature validation and extracting the payload is:
+
+``` swift
+guard let payload = try? jws.validate(With: publicKey).payload else {
+    // Something went wrong!
+}
+
+let message = String(data: payload.data(), encoding: .utf8)!
+
+print(message) // "Trumpets of Mexico 🏜"
 ```
