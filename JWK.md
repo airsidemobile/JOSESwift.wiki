@@ -172,14 +172,14 @@ let jwk = try JSONDecoder().decode(RSAPublicKey.self, from: json)
 You can then convert this `RSAPublicKey` to any type that conforms to `ExpressibleAsRSAPublicKeyComponents`. For more details regarding this protocol, see [Initializing a JWK from an Existing RSA Key](#initializing-a-jwk-from-an-existing-rsa-key).
 
 ``` swift
-let publicKey = try! jwk.converted(to: SecKey.self)
+let publicKey: SecKey = try! jwk.converted(to: SecKey.self)
 ```
 
 Or: 
 
 ``` swift
 // Data will be in PKCS#1 format.
-let publicKey = try! jwk.converted(to: Data.self)
+let publicKey: Data = try! jwk.converted(to: Data.self)
 ```
 
 :bulb: Note that `SecKey` and `Data` do not already conform to `ExpressibleAsRSAPrivateKeyComponents`.
