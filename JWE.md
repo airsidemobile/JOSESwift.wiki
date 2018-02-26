@@ -69,3 +69,80 @@ The following header specifies two algorithms. The JWE’s payload is encrypted 
 ```
 
 A detailed list describing possible header parameters can be found [here](https://tools.ietf.org/html/rfc7516#section-4).
+
+### Content Encryption Key
+
+The payload is encrypted using a shared content encryption key that is randomly generated when initializing a JWE. The recipient of the JWE has to know this key so that he or she can decrypt the ciphertext. This means that this content encryption key has to be encrypted as well and included in the JWE.
+
+The public key used to encrypt this shared content encryption key has to be provided by you. The recipient can use the matching private key to decrypt the content encryption key and subsequently the ciphertext, yielding the payload.
+
+### Initialization Vector
+
+If the content encryption algorithm uses an initialization vector, it’s value is  included in the JWE. If it does not use an initialization vector, the value is empty.
+
+### Additional Authenticated Data
+
+An additional value that is integrity protected by the authenticated encryption operation. Since JOSESwift only implements [compact serialization](#serialization), the JWE header is used as additional authenticated data. This means that the header is not encrypted but integrity protected.
+
+### Ciphertext
+
+The ciphertext resulting from the authenticated encryption of the plaintext and the additional authenticated data.
+
+### Authentication Tag
+
+The output of the authenticated encryption that ensures the integrity of the ciphertext and the additional authenticated data. If the encryption algorithm does not use an authentication tag, the value is empty.
+
+### Serialization
+
+*JOSESwift* implements compact serialization for JWE. Compact serialization represents a JWE as the following concatenation:
+
+``` swift
+base64url(header) + "." +
+base64url(encrypted content encryption key) + "." +
+base64url(initialization vector) + "." +
+base64url(ciphertext) + "." +
+base64url(authentication tag) + "." +
+``` 
+
+Note that the additional authenticated data is not explicitly included in the compact serialization. This is because the header is used as additional authenticated data.
+
+### Example
+
+Given the following header and payload:
+
+``` swift
+// Header
+{ "alg": "RSA1_5", "enc": "A256CBC-HS512" }
+
+// Payload
+"Trumpets of Mexico 🏜"
+```
+
+We get the following values, encoded as base64url:
+
+``` swift
+// base64url(header)
+eyJhbGciOiJSU0ExXzUiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIn0
+
+// base64url(encrypted content encryption key)
+b5Zbb...NglvQ
+
+// base64url(initialization vector)
+3vgaWb4EQbk_W1PHiBZBlg
+
+// base64url(ciphertext)
+5Hjsko9pPFpmkaNDLBYj9fUZp52FGVIpJo-jdAut3wk
+
+// base64url(authentication tag)
+hZXvBYxZEV4x7ACGhx3ky5pzNuf1X6UsmI3iEcYjHmM
+```
+
+Which yields the following compact serialization (with line breaks added for readability):
+
+``` swift
+eyJhbGciOiJSU0ExXzUiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIn0.
+b5Zbb...NglvQ.
+3vgaWb4EQbk_W1PHiBZBlg.
+5Hjsko9pPFpmkaNDLBYj9fUZp52FGVIpJo-jdAut3wk.
+hZXvBYxZEV4x7ACGhx3ky5pzNuf1X6UsmI3iEcYjHmM
+```
