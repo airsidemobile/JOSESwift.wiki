@@ -45,3 +45,96 @@ A *JWK Set* is a JSON object that represents a set of JWKs. It has a `”keys”
     ]
 }
 ```
+
+## Usage
+
+This section describes how the above concepts are implemented and used in JOSESwift.
+
+JOSESwift implements JWK representation for RSA public keys and for RSA private keys without optional parameters as they are defined in [PKCS#1](https://tools.ietf.org/html/rfc3447#appendix-A.1).
+
+`JWS` is a `protocol` with the following requirements:
+
+``` swift
+protocol JWK: Codable {
+    var keyType: JWKKeyType { get }
+    var parameters: [String: String] { get }
+
+    subscript(parameter: String) -> String? { get }
+
+    init(data: Data) throws
+
+    func jsonString() -> String?
+    func jsonData() -> Data?
+}
+```
+
+### RSA Keys
+
+RSA keys are represented as `struct`s that conform to the `JWS` protocol.
+
+``` swift
+struct RSAPublicKey: JWK {
+    let keyType: JWKKeyType
+    let parameters: [String: String]
+    let modulus: String
+    let exponent: String
+```
+
+``` swift
+struct RSAPrivateKey: JWK {
+    let keyType: JWKKeyType
+    let parameters: [String: String]
+    let modulus: String
+    let exponent: String
+    let privateExponent: String
+```
+
+#### Initializing a JWK from an Existing RSA Key
+
+*The following examples use RSA public keys. IF not noted otherwise, the functionality is similar for RSA private keys.*
+
+`RSAPublicKey` provides an initializer expecting an existing public key as a parameter. This key has to conform to `ExpressibleAsRSAPublicKeyComponents`. Optionally additional JWK parameters can be supplied.
+
+``` swift
+init(publicKey: ExpressibleAsRSAPublicKeyComponents, additionalParameters parameters: [String: String] = [:]) throws
+```
+
+By default, `Data` containing an RSA public key in [PKCS#1](https://tools.ietf.org/html/rfc3447#appendix-A.1) format and iOS’s `SecKey` conform to `ExpressibleAsRSAPublicKeyComponents`. Of course, you can extend your own custom key types to conform to this protocol. It has the following requirements:
+
+``` swift
+public protocol ExpressibleAsRSAPublicKeyComponents {
+    // Constucts an instance of it's type from the given components.
+    static func representing(rsaPublicKeyComponents components: RSAPublicKeyComponents) throws -> Self
+
+    // Converts the key to modulus and exponent.
+    func rsaPublicKeyComponents() throws -> RSAPublicKeyComponents
+}
+```
+
+`SecKey` already conforms to `ExpressibleAsRSAPublicKeyComponents`. Instantiating an `RSAPublicKey` is done using:
+
+``` swift
+let publicKey: SecKey = /* ... */
+
+let jwk = try! RSAPublicKey(publicKey: publicKey)
+```
+
+You can then get the JWK JSON object from this `RSAPublicKey` like this:
+
+``` swift
+let json = jwk.jsonString()! // "{"kty": "RSA", "n": "MHZ4L...uS2d3", "e": "QVFBQg"}"
+```
+
+Or like this:
+
+``` swift
+let json = jwk.jsonData()!
+```
+
+`JWK` requires conformance to `Codable`. This is possible as well:
+
+``` swift
+ let json = try! JSONEncoder().encode(jwk)
+```
+
+:bulb: Note that `SecKey` does not already conform to `ExpressibleAsRSAPrivateKeyComponents`.
