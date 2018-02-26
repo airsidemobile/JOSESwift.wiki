@@ -110,7 +110,7 @@ base64url(header) + "." +
 base64url(encrypted content encryption key) + "." +
 base64url(initialization vector) + "." +
 base64url(ciphertext) + "." +
-base64url(authentication tag) + "." +
+base64url(authentication tag) + "."
 ``` 
 
 Note that the additional authenticated data is not explicitly included in the compact serialization. This is because the header is used as additional authenticated data.
