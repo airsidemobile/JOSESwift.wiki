@@ -216,7 +216,7 @@ do {
 
 #### Serialization
 
-Now that you have an initialized JWS, you can get its compact serialization using the following property:
+Now that you have an initialized JWS, you can get its compact serialization using the following properties:
 
 ``` swift
 jws.compactSerializedString
