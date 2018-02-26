@@ -279,7 +279,7 @@ guard jws.isValid(for: publicKey) else {
     // Either an error occurred or the signature is invalid.
 }
 
-// The signature is valid! :tada:
+// The signature is valid!
 ```
 
 Option 2 lets you differentiate between a general error or an invalid signature.
