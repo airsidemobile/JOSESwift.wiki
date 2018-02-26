@@ -118,31 +118,33 @@ Given the following header and payload:
 "Trumpets of Mexico 🏜"
 ```
 
-We get the following values, encoded as base64url:
+We get the following values, encoded as base64url strings:
 
 ``` swift
 // base64url(header)
-eyJhbGciOiJSU0ExXzUiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIn0
+"eyJhbGciOiJSU0ExXzUiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIn0"
 
 // base64url(encrypted content encryption key)
-b5Zbb...NglvQ
+"b5Zbb...NglvQ"
 
 // base64url(initialization vector)
-3vgaWb4EQbk_W1PHiBZBlg
+"3vgaWb4EQbk_W1PHiBZBlg"
 
 // base64url(ciphertext)
-5Hjsko9pPFpmkaNDLBYj9fUZp52FGVIpJo-jdAut3wk
+"5Hjsko9pPFpmkaNDLBYj9fUZp52FGVIpJo-jdAut3wk"
 
 // base64url(authentication tag)
-hZXvBYxZEV4x7ACGhx3ky5pzNuf1X6UsmI3iEcYjHmM
+"hZXvBYxZEV4x7ACGhx3ky5pzNuf1X6UsmI3iEcYjHmM"
 ```
 
 Which yields the following compact serialization (with line breaks added for readability):
 
 ``` swift
+"""
 eyJhbGciOiJSU0ExXzUiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIn0.
 b5Zbb...NglvQ.
 3vgaWb4EQbk_W1PHiBZBlg.
 5Hjsko9pPFpmkaNDLBYj9fUZp52FGVIpJo-jdAut3wk.
 hZXvBYxZEV4x7ACGhx3ky5pzNuf1X6UsmI3iEcYjHmM
+"""
 ```
