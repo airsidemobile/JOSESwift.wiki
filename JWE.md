@@ -176,3 +176,77 @@ You need three parts to construct a new `JWE` instance in JOSESwift.
 3. An `Encrypter` instance which computes the needed encryptions and its associated values.
 
 These three parts are described in more detail in the following sections.
+
+#### Header
+
+A `JWEHeader` is a struct, holding a dictionary of parameters:
+
+``` swift
+struct JWEHeader {
+    let parameters: [String: Any]
+}
+```
+
+For convenient use, a `JWEHeader` has an initializer that lets you provide the value of its two encryption algorithms:
+
+``` swift
+init(algorithm: AsymmetricKeyAlgorithm, encryptionAlgorithm: SymmetricKeyAlgorithm) 
+```
+
+The `algorithm` value describes the algorithm used to encrypt the shared content encryption key. The `encryptionAlgorithm` value describes the algorithm used to encrypt the payload using that shared content encryption key.
+
+To instantiate a `JWEHeader` you specify the algorithms that it should carry:
+
+``` swift
+let header = JWEHeader(algorithm: .RSA1_5, encryptionAlgorithm: .A256CBCHS512)
+```
+
+> :bulb: A JWE Header should also support optional additional parameters. This is currently not supported. See issue #60.
+
+#### Payload
+
+`Payload` has an initializer that lets you specify the data that your JWE should encrypt:
+
+``` swift
+init(_ payload: Data)
+```
+
+To instantiate `Payload` you provide it with the data that it should carry:
+
+``` swift
+let message = "Trumpets of Mexico 🏜"
+
+let data = message.data(using: .utf8)!
+
+let payload = Payload(data)
+```
+
+#### Encrypter
+
+An `Encrypter` handles all cryptographic functionality needed to compute a JWE.  It then passes all cryptographic computations to the respective libraries providing the cryptographic primitives:
+
+- The generation of the shared content encryption key
+- The encryption of the shared content encryption key
+- The encryption of the payload, yielding the ciphertext, initialization vector, and authentication tag
+
+`Encrypter` provides an initializer which lets you specify the desired encryption algorithms and the public key of the receiver:
+
+``` swift
+init<KeyType>(keyEncryptionAlgorithm: AsymmetricKeyAlgorithm, keyEncryptionKey kek: KeyType, contentEncyptionAlgorithm: SymmetricKeyAlgorithm)
+``` 
+
+Note that the `KeyType` depends on the underlying crypto implementation. On iOS it’s `SecKey` per default. The initializer will return `nil` if you specify the wrong key type. 
+
+Make sure to check that you get a valid `Encrypter` instance after calling the initializer:
+
+``` swift
+let publicKey: SecKey = /* ... */
+
+guard let encrypter = Encrypter(keyEncryptionAlgorithm: .RSA1_5, keyEncryptionKey: publicKey, contentEncyptionAlgorithm: .A256CBCHS512) else {
+    // Wrong key type.
+}
+
+// You have a valid encrypter.
+```
+
+As a framework user, you don’t need to worry about calling the encrypter’s `encrypt` function. It happens automatically during the initialization of a JWE.
