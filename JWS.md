@@ -66,7 +66,7 @@ eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w
 *JOSESwift* implements compact serialization for JWS. Compact serialization represents a JWS as the following concatenation:
 
 ``` swift
-base64url(header) + "." + base64url(payload) + "." base64url(signature)
+base64url(header) + "." + base64url(payload) + "." + base64url(signature)
 ``` 
 
 #### Example
