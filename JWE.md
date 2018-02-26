@@ -78,7 +78,7 @@ The public key used to encrypt this shared content encryption key has to be prov
 
 ### Initialization Vector
 
-If the content encryption algorithm uses an initialization vector, it’s value is  included in the JWE. If it does not use an initialization vector, the value is empty.
+If the content encryption algorithm uses an initialization vector, it’s value is included in the JWE. If it does not use an initialization vector, the value is empty.
 
 ### Additional Authenticated Data
 
