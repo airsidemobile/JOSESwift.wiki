@@ -1,4 +1,4 @@
-- [About](about)
+- [Home](home)
 - Usage
     - [JWS](jws)
     - [JWE](jwe)
