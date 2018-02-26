@@ -82,7 +82,7 @@ If the content encryption algorithm uses an initialization vector, it’s value 
 
 ### Additional Authenticated Data
 
-An additional value that is integrity protected by the authenticated encryption operation. Since JOSESwift only implements [compact serialization](#serialization), the JWE header is used as additional authenticated data. This means that the header is not encrypted but integrity protected.
+An additional value that is integrity protected by the authenticated encryption operation. Since JOSESwift implements [compact serialization](#serialization), the JWE header is used as additional authenticated data. This means that the header is not encrypted but integrity protected.
 
 ### Ciphertext
 
