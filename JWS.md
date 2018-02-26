@@ -317,7 +317,7 @@ print(message) // "Trumpets of Mexico 🏜"
 *Pro Tip:* A handy shortcut for signature validation and extracting the payload is:
 
 ``` swift
-guard let payload = try? jws.validate(With: publicKey).payload else {
+guard let payload = try? jws.validate(with: publicKey).payload else {
     // Something went wrong!
 }
 
