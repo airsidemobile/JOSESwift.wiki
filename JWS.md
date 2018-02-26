@@ -45,7 +45,7 @@ The following string, encoded as UTF-8 data, is an example of a JWS Payload.
 
 ### Signature
 
-The *JWS signature* is a digital signature over the JWS Header and JWS Payload. It’s computed using the algorithm specified in the JWS Header.
+The *JWS Signature* is a digital signature over the JWS Header and JWS Payload. It’s computed using the algorithm specified in the JWS Header.
 
 The input to the signing function (also called signing input) is the following concatenation:
 
@@ -172,7 +172,7 @@ let payload = Payload(data)
 
 #### Signer
 
-A `Signer` handles all cryptographic functionality needed to compute a JWS signature. It computes the signing input from the header and payload. It then passes this signing input to the respective libraries providing the cryptographic primitives.
+A `Signer` handles all cryptographic functionality needed to compute a *JWS Signature*. It computes the signing input from the header and payload. It then passes this signing input to the respective libraries providing the cryptographic primitives.
 
 `Signer` provides an initializer which lets you specify the desired signing algorithm and your private key: 
 
