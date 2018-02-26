@@ -215,7 +215,7 @@ do {
 
 #### Serialization
 
-Now that you have a fully initialized JWS, you can obtain its compact serialization using the following property:
+Now that you have an initialized JWS, you can get its compact serialization using the following property:
 
 ``` swift
 jws.compactSerializedString
@@ -299,7 +299,7 @@ do {
 
 #### Extracting the Payload
 
-You have now validated the payload’s integrity by checking the signature. Extracting the payload from a JWS can be done by calling:
+You have now validated the payload’s integrity by checking the signature. Extract the payload by calling:
 
 ``` swift
 let payload = jws.payload
