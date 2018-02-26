@@ -5,19 +5,19 @@
 
 ## Primer
 
-A JSON Web Signature (JWS) represents content secured with digital signatures. It provides integrity protection for the content it represents. A JWS consists of two JSON-based data structures and a signature:
+A [JSON Web Signature (JWS)](https://tools.ietf.org/html/rfc7515) represents content secured with digital signatures. It provides integrity protection for this content. A JWS consists of:
 
-1. Header
-2. Payload
-3. Signature
+1. A JSON-based *header*
+2. Some arbitrary *payload* 
+3. A *signature* over this header and payload
 
 ### Header
 
-The *JWS Header* is a JSON object specifying the algorithm used to compute the signature of a JWS. Optionally it can contain additional properties of the JWS.
+The *JWS Header* is a JSON object specifying the algorithm used to compute the signature. Optionally it can contain additional properties of the JWS.
 
 #### Example
 
-The following header specifies that the JWS' signature is computed with the `RSASSA-PKCS1-v1_5 using SHA-512` algorithm.
+The following header specifies that the JWS' signature is computed using the `RSASSA-PKCS1-v1_5 using SHA-512` algorithm.
 
 ``` swift
 { "alg": "RS512" }
@@ -39,9 +39,9 @@ The following string, encoded as UTF-8 data, is an example of a JWS Payload.
 
 ### Signature
 
-The *JWS Signature* is a digital signature over the JWS Header and JWS Payload. It is computed using the algorithm specified in the JWS Header.
+The *JWS Signature* is a digital signature over the JWS Header and JWS Payload. It’s computed using the algorithm specified in the JWS Header.
 
-The signing input is the following concatenation:
+The input to the signing function (also called signing input) is the following concatenation:
 
 ``` swift
 ascii(base64URL(utf8(JWS Header)) + "." + base64url(payload))
@@ -57,7 +57,7 @@ eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w
 
 ### Serialization
 
-*JOSESwift* implements compact serialization for JWS. In this format, a JWS is the following concatenation:
+*JOSESwift* implements compact serialization for JWS. Compact serialization represents a JWS as the following concatenation:
 
 ``` swift
 base64url(header) + "." + base64url(payload) + "." base64url(signature)
@@ -88,9 +88,10 @@ VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w
 TwJS6...YvlTQ
 ``` 
 
-Which yields the following JWS in compact serialization:
+Which yields the following compact serialization:
 
 ``` swift
+// Comapct serialized JWS
 eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w.TwJS6...YvlTQ
 ```
 
@@ -98,7 +99,7 @@ eyAiYWxnIjogIlJTNTEyIiB9.VHJ1bXBldHMgb2YgTWV4aWNvIPCfj5w.TwJS6...YvlTQ
 
 This section describes how the above concepts are implemented and used in JOSESwift.
 
-A `JWS` in JOSESwift is a simple immutable `struct`: 
+A `JWS` in JOSESwift is an immutable `struct`: 
 
 ``` swift
 struct JWS {
@@ -108,7 +109,7 @@ struct JWS {
 }
 ``` 
 
-Just as in the above definition, you need three parts to construct a `JWS` instance in JOSESwift.
+You need three parts to construct a `JWS` instance in JOSESwift.
 
 1. A `JWSHeader` instance
 2. A `Payload` instance
@@ -118,7 +119,7 @@ These three parts are described in more detail in the following sections.
 
 ### Header
 
-A `JWSHeader` is a simple struct, holding a dictionary of parameters:
+A `JWSHeader` is a struct, holding a dictionary of parameters:
 
 ``` swift
 struct JWSHeader {
@@ -160,7 +161,7 @@ let payload = Payload(data)
 
 ### Signer
 
-A `Signer` handles all cryptographic functionality needed to compute a JWS Signature. Its `sign` function computes the signing input from the header and payload. It then passes this signing input to the libraries which provide the cryptographic primitives. The result of this function is the JWS Signature.
+A `Signer` handles all cryptographic functionality needed to compute a JWS Signature. It computes the signing input from the header and payload. It then passes this signing input to the respective libraries providing the cryptographic primitives.
 
 `Signer` provides an initializer which lets you specify the desired signing algorithm and your private key: 
 
@@ -168,7 +169,7 @@ A `Signer` handles all cryptographic functionality needed to compute a JWS Signa
 init?(signingAlgorithm: SignatureAlgorithm, privateKey: KeyType)
 ```
 
-Note that the `KeyType` depends on the underlying crypto implementation. On iOS it is `SecKey` per default. The initializer will return `nil` if you specify the wrong key type. 
+Note that the `KeyType` depends on the underlying crypto implementation. On iOS it’s `SecKey` per default. The initializer will return `nil` if you specify the wrong key type. 
 
 Make sure to check that you get a valid `Signer` instance after calling the initializer:
 
@@ -182,17 +183,17 @@ guard let signer = Signer(signingAlgorithm: .RS512, privateKey: privateKey) else
 // You have a valid signer.
 ```
 
-As a framework user, you don’t need to worry about calling the signer’s `sign` function. It all happens automatically during the initialization of a JWS.
+As a framework user, you don’t need to worry about calling the signer’s `sign` function. It happens automatically during the initialization of a JWS.
 
 ### Instantiating a JWS
 
-Once you have created the three parts, required to construct a JWS, you can use the following JWS initializer:
+Once you have created the header, payload, and signer, you can construct a JWS using the following initializer:
 
 ``` swift
 init<KeyType>(header: JWSHeader, payload: Payload, signer: Signer<KeyType>) throws
 ```
 
-Make sure to check if any errors occurred during the initialization process:
+Make sure to check if any errors occur during the initialization:
 
 ``` swift
 do {
