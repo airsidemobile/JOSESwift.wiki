@@ -288,7 +288,7 @@ do {
     // An error occured during validation!
 }
 
-// The signature is valid! :tada:
+// The signature is valid!
 ```
 
 #### Extracting the Payload
@@ -305,7 +305,7 @@ let message = String(data: data, encoding: .utf8)!
 print(message) // "Trumpets of Mexico 🏜"
 ```
 
-Pro tip: A handy shortcut for signature validation and extracting the payload is:
+*Pro Tip:* A handy shortcut for signature validation and extracting the payload is:
 
 ``` swift
 guard let payload = try? jws.validate(With: publicKey).payload else {
