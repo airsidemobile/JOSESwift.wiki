@@ -20,4 +20,38 @@ As you may have noticed, a JWE contains *two* encrypted parts. The encrypted *co
 
 The recipient can use his matching private key to decrypt the encrypted content encryption key. Using this decrypted key he can decrypt the ciphertext and read the JWE payload.
 
+<details>
+<summary>
+Click here for a visualization of the JWE encryption and decryption flow.
+</summary>
+
+```
+  Provided By You         Computed Internally                     JWE                               Recipient
+
+
+ +-------------+                                            +---------------+                                +-------------+
+ |             |                                            |               |                                |             |
+ |   Payload   +------------------^------------------------->  Ciphertext   +---------------------------^----+   Payload   |
+ |             |                  |                         |               |                           |    |             |
+ +-------------+                  |                         +---------------+                           |    +-------------+
+                         encrypts |                                                            decrypts |
+                                  |                                                                     |
+                                  |                                                                     |
+                    +-------------+--------------+     +----------------------------+     +-------------+--------------+
+                    |                            |     |                            |     |                            |
+                    |           Shared           +--^-->         Encrypted          +--^-->           Shared           |
+                    |   Content Encryption Key   |  |  |   Content Encryption Key   |  |  |   Content Encryption Key   |
+                    |                            |  |  |                            |  |  |                            |
+                    +----------------------------+  |  +----------------------------+  |  +----------------------------+
+                                                    |                                  |
+                                                    |                                  |
+                                                    |                                  |
++----------------+              encrypts            |                                  |  decrypts  +-----------------+
+|                |                                  |                                  |            |                 |
+|   Public Key   +----------------------------------+                                  +------------+   Private Key   |
+|                |                                                                                  |                 |
++----------------+                                                                                  +-----------------+
+```
+</details><br>
+
 Don’t worry though, most of this logic and the associated values are constructed under the hood. You’ll not have to worry about them too much. Nonetheless, they are described in more detail in the following sections.
