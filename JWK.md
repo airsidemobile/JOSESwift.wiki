@@ -1,7 +1,11 @@
 ## Contents
 
 - [Primer](#primer)
+    - [JWK Set](#jwk-set)
 - [Usage](#usage)
+    - [RSA Keys](#rsa-keys)
+        - [Initializing a JWK from an Existing RSA Key](#initializing-a-jwk-from-an-existing-rsa-key)
+        - [Parsing a JWK Into Another Key Type](#parsing-a-jwk-into-another-key-type)
 
 ## Primer
 
