@@ -277,7 +277,7 @@ Option 1 is good if you only care about the correctness of the signature. It doe
 let publicKey: SecKey = /* ... */
 
 guard jws.isValid(for: publicKey) else {
-    // Either an error occured or the signature is invalid.
+    // Either an error occurred or the signature is invalid.
 }
 
 // The signature is valid! :tada:
@@ -293,7 +293,7 @@ do {
 } catch SwiftJOSEError.signatureInvalid {
     // The signature is invalid!
 } catch {
-    // An error occured during validation!
+    // An error occurred during validation!
 }
 
 // The signature is valid!
