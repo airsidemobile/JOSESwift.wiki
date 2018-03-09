@@ -1,4 +1,4 @@
-![](https://github.com/mohemian/jose-ios/blob/feature/JOSE-70-update-readme/logo/JOSESwift-light.svg)
+![](https://raw.githubusercontent.com/airsidemobile/JOSESwift/master/logo/JOSESwift-full.svg)
 
 ## What is JOSESwift?
 
