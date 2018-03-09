@@ -1,4 +1,4 @@
-![](https://github.com/airsidemobile/JOSESwift/logo/JOSESwift-full.svg)
+![](https://github.com/airsidemobile/JOSESwift/blob/master/logo/JOSESwift-full.svg)
 
 ## What is JOSESwift?
 
