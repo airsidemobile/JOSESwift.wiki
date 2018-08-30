@@ -2,6 +2,12 @@ The purpose of this page is to document JOSESwift's release automation. It shoul
 
 We heavily rely on [Fastlane](https://fastlane.tools) for automating our release process. The purpose of automating this process is to get rid of repetitive, error-prone tasks while promoting short release cycles.
 
+## TLDR
+
+1. 🤖 `bundle exec fastlane prepare type:<major|minor|patch>`
+2. :octocat: `master` ⬅️ `release/x-x-x`
+3. 🚀  `bundle exec fastlane release`
+
 ## Release Process
 
 Releasing a new version of JOSESwift consists of three parts, two of which are already automated:
