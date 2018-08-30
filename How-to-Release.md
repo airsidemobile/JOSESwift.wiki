@@ -5,7 +5,7 @@ We heavily rely on [Fastlane](https://fastlane.tools) for automating our release
 ## TLDR
 
 1. 🤖 `bundle exec fastlane prepare type:<major|minor|patch>`
-2. :octocat: `master` ⬅️ `release/x-x-x`
+2. :octocat: `master` ⬅️ `release/<x-x-x>`
 3. 🚀  `bundle exec fastlane release`
 
 ## Release Process
@@ -19,7 +19,7 @@ Releasing a new version of JOSESwift consists of three parts, two of which are a
 ### Release Preparation 🤖 🔧 
 
 This will bump the version number of the project, format Swift code, and run the tests.
-All changes will be committed and pushed to a release branch `release/x-x-x`.
+All changes will be committed and pushed to a release branch `release/<x-x-x>`.
 
 1. Checkout master and run `bundle exec fastlane prepare type:<major|minor|patch>`
 2. The lane will halt before it finishes and ask for your confirmation to continue. If you want to include any changes in the release, you can make them before you continue the lane. It will automatically commit your changes to the release branch it created.
