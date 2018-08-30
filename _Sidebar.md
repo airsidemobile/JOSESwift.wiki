@@ -4,3 +4,5 @@
     - [JWE](jwe)
     - [JWK](jwk)
 - [Architecture Principles](architecture-principles)
+- For Maintainers
+    - [How to Release](how-to-release)
