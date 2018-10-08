@@ -210,7 +210,13 @@ To instantiate a `JWEHeader` you specify the algorithms that it should carry:
 let header = JWEHeader(algorithm: .RSA1_5, encryptionAlgorithm: .A256CBCHS512)
 ```
 
-> :bulb: A JWE Header should also support optional additional parameters. This is currently not supported. See issue #60.
+Optionally you can set [addtitional parameters](https://tools.ietf.org/html/rfc7516#section-4.1):
+
+``` swift
+header.kid = "2018-10-08"
+
+header.typ = "JWE"
+```
 
 #### Payload
 
