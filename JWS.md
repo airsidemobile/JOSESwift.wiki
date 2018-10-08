@@ -150,7 +150,13 @@ To instantiate a `JWSHeader` you specify the signing algorithm that it should ca
 let header = JWSHeader(algorithm: .RS512)
 ```
 
-> :bulb: A JWS Header should also support optional additional parameters. This is currently not supported. See issue #60.
+Optionally you can set [addtitional parameters](https://tools.ietf.org/html/rfc7515#section-4.1):
+
+``` swift
+header.kid = "2018-10-08"
+
+header.typ = "JWE"
+```
 
 #### Payload
 
