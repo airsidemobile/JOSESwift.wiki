@@ -155,7 +155,7 @@ Optionally you can set [addtitional parameters](https://tools.ietf.org/html/rfc7
 ``` swift
 header.kid = "2018-10-08"
 
-header.typ = "JWE"
+header.typ = "JWS"
 ```
 
 #### Payload
