@@ -84,7 +84,7 @@ type(of: publicKey["use"]) // Optional<Any>.Type
 type(of: publicKey.use) // Optional<String>.Type
 ```
 
-Key specific parameters defined in [RFC-7518)(https://tools.ietf.org/html/rfc7518#section-6) are provided as parameters in the respective key types (e.g. `RSAPublicKey`).
+Key specific parameters defined in [RFC-7518](https://tools.ietf.org/html/rfc7518#section-6) are provided as parameters in the respective key types (e.g. `RSAPublicKey`).
 
 ### RSA Keys
 
