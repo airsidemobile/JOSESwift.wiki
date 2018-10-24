@@ -61,9 +61,9 @@ JOSESwift implements JWK representation for RSA public keys and for RSA private 
 ``` swift
 protocol JWK: Codable {
     var keyType: JWKKeyType { get }
-    var parameters: [String: String] { get }
+    var parameters: [String: JWKParameterType] { get }
 
-    subscript(parameter: String) -> String? { get }
+    subscript(parameter: String) -> Any? { get }
 
     init(data: Data) throws
 
@@ -72,6 +72,20 @@ protocol JWK: Codable {
 }
 ```
 
+Via the `JWK` subscript can directly access the parameters dictionary. Additionally, the `JWK` protocol also provides typed getters for the parameters defined in [RFC-7517](https://tools.ietf.org/html/rfc7517#section-4):
+
+``` swift
+let publicKey: RSAPublicKey = /* ... */
+
+publicKey["use"] // "sig"
+publicKey.use // "sig"
+
+type(of: publicKey["use"]) // Optional<Any>.Type
+type(of: publicKey.use) // Optional<String>.Type
+```
+
+Key specific parameters defined in [RFC-7518)(https://tools.ietf.org/html/rfc7518#section-6) are provided as parameters in the respective key types (e.g. `RSAPublicKey`).
+
 ### RSA Keys
 
 RSA keys are represented as `struct`s that conform to the `JWS` protocol.
@@ -79,7 +93,7 @@ RSA keys are represented as `struct`s that conform to the `JWS` protocol.
 ``` swift
 struct RSAPublicKey: JWK {
     let keyType: JWKKeyType
-    let parameters: [String: String]
+    let parameters: [String: JWKParameterType]
     let modulus: String
     let exponent: String
 ```
@@ -87,7 +101,7 @@ struct RSAPublicKey: JWK {
 ``` swift
 struct RSAPrivateKey: JWK {
     let keyType: JWKKeyType
-    let parameters: [String: String]
+    let parameters: [String: JWKParameterType]
     let modulus: String
     let exponent: String
     let privateExponent: String
