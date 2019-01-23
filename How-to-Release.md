@@ -22,7 +22,7 @@ This will bump the version number of the project, format Swift code, and run the
 All changes will be committed and pushed to a release branch `release/<x-x-x>`.
 
 1. Checkout master and run `bundle exec fastlane prepare type:<major|minor|patch>` depending on the version increment you want to make. See [Semantic Versioning](https://semver.org/) for details.
-2. The lane will halt before it finishes and ask for your confirmation to continue. If you want to include any changes in the release, you can make them before you continue the lane. It will automatically commit your changes to the release branch it created.
+2. The lane will halt before it finishes and ask for your confirmation to continue. If you want to include any changes in the release, you can make them before you continue the lane. This is a good point to update the changelog. It will automatically commit your changes to the release branch it created.
 
 ### Release Pull Request 🤓 🙏 
 
