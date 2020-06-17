@@ -5,16 +5,16 @@ We heavily rely on [Fastlane](https://fastlane.tools) for automating our release
 ## TLDR
 
 1. 🤖 `bundle exec fastlane prepare type:<major|minor|patch>`
-2. :octocat: `master` ⬅️ `release/<x-x-x>`
+2. :octocat: `bundle exec fastlane release_pr`
 3. 🚀  `bundle exec fastlane release`
 
 ## Release Process
 
-Releasing a new version of JOSESwift consists of three parts, two of which are already automated:
+Releasing a new version of JOSESwift consists of three mostly automated parts:
 
-1. Release preparation (automated)
-2. Release pull request (manual action needed)
-3. Release (automated)
+1. Release preparation
+2. Release pull request
+3. Release
 
 ### Release Preparation 🤖 🔧 
 
@@ -24,10 +24,13 @@ All changes will be committed and pushed to a release branch `release/<x-x-x>`.
 1. Checkout master and run `bundle exec fastlane prepare type:<major|minor|patch>` depending on the version increment you want to make. See [Semantic Versioning](https://semver.org/) for details.
 2. The lane will halt before it finishes and ask for your confirmation to continue. If you want to include any changes in the release, you can make them before you continue the lane. This is a good point to update the changelog. It will automatically commit your changes to the release branch it created.
 
-### Release Pull Request 🤓 🙏 
+### Release Pull Request 🤖 🙏 
 
-1. Go to GitHub and create a pull request to merge the release branch from the prepare step to `master`.
-2. Once the pull request has been approved, merge it and continue with the last step.
+If you have [GitHub's CLI](https://cli.github.com) installed, run `bundle exec fastlane release_pr`.
+This will create a pull request with the version number bump.
+Once the pull request has been approved, merge it and continue with the last step.
+
+If you don't have GitHub's CLI installed, go to GitHub and create a pull request to merge the prepared release branch to `master`.
 
 ### Release 🤖 🚀 
 
