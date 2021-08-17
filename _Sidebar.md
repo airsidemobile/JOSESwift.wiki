@@ -6,3 +6,4 @@
 - [Architecture Principles](architecture-principles)
 - For Maintainers
     - [How to Release](how-to-release)
+    - [Adding Maintainers to CocoaPods](adding-maintainers-to-cocoapods)
