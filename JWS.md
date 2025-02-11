@@ -183,7 +183,7 @@ A `Signer` handles all cryptographic functionality needed to compute a *JWS Sign
 `Signer` provides an initializer which lets you specify the desired signing algorithm and your private key: 
 
 ``` swift
-init?(signingAlgorithm: SignatureAlgorithm, privateKey: KeyType)
+init?(signatureAlgorithm: SignatureAlgorithm, key: KeyType)
 ```
 
 Note that the `KeyType` depends on the underlying crypto implementation. On iOS it’s `SecKey` per default. The initializer will return `nil` if you specify the wrong key type. 
@@ -193,7 +193,7 @@ Make sure to check that you get a valid `Signer` instance after calling the init
 ``` swift
 let privateKey: SecKey = /* ... */
 
-guard let signer = Signer(signingAlgorithm: .RS512, privateKey: privateKey) else {
+guard let signer = Signer(signatureAlgorithm: .RS512, key: privateKey) else {
     // Wrong key type.
 }
 
